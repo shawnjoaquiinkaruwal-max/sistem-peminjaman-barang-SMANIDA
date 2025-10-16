@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEMINJAMAN BARANG SMANIDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .dark .dark\:bg-gray-800 { background-color: #1f2937; }
+        .dark .dark\:bg-gray-900 { background-color: #111827; }
+        .dark .dark\:text-gray-200 { color: #e5e7eb; }
+        .dark .dark\:text-gray-400 { color: #9ca3af; }
+        .dark .dark\:border-gray-700 { border-color: #374151; }
+        .dark .dark\:hover\:bg-gray-700:hover { background-color: #374151; }
+        .dark .dark\:focus\:ring-gray-700:focus { ring-color: #374151; }
+        .sidebar-icon {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-icon:hover {
+            transform: scale(1.1);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+
+        /* Custom Merah Putih Theme Overrides */
+        /* Latar belakang utama menjadi putih bersih */
+        html.merah-putih,
+        html.merah-putih body,
+        html.merah-putih header,
+        html.merah-putih main,
+        html.merah-putih aside,
+        html.merah-putih .bg-white,
+        html.merah-putih .bg-gray-100,
+        html.merah-putih .bg-gray-200,
+        html.merah-putih .dark\:bg-gray-800,
+        html.merah-putih .dark\:bg-gray-900 {
+            background-color: #FFFFFF !important;
+        }
+
+        /* Semua teks utama (judul, nama, dll) menjadi hitam */
+        html.merah-putih .text-gray-900,
+        html.merah-putih .dark\:text-white,
+        html.merah-putih .text-gray-800,
+        html.merah-putih .dark\:text-gray-200,
+        html.merah-putih h1, html.merah-putih h2, html.merah-putih h3, html.merah-putih h4 {
+            color: #111827 !important; 
+        }
+
+        /* Teks sekunder (deskripsi, label) menjadi abu-abu gelap */
+        html.merah-putih .text-gray-500,
+        html.merah-putih .text-gray-700,
+        html.merah-putih .dark\:text-gray-300,
+        html.merah-putih .dark\:text-gray-400 {
+             color: #4B5563 !important;
+        }
+
+        /* Border menjadi abu-abu terang agar terlihat di latar putih */
+        html.merah-putih header,
+        html.merah-putih aside,
+        html.merah-putih .dark\:border-gray-700,
+        html.merah-putih .border-gray-300,
+        html.merah-putih .dark\:divide-gray-700 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #E5E7EB !important;
+        }
+        
+        /* Efek hover menjadi abu-abu sangat terang */
+        html.merah-putih .dark\:hover\:bg-gray-700:hover,
+        html.merah-putih .hover\:bg-gray-200:hover {
+            background-color: #F3F4F6 !important;
+        }
+
+        /* Tombol ikon di header menjadi abu-abu gelap */
+        html.merah-putih header #theme-toggle,
+        html.merah-putih header #merah-putih-toggle {
+            color: #4B5563 !important;
+        }
+        html.merah-putih header #theme-toggle:hover,
+        html.merah-putih header #merah-putih-toggle:hover {
+            background-color: #F3F4F6 !important;
+        }
+        
+        /* Pengecualian untuk tombol Logout agar tetap merah */
+        html.merah-putih #logout-btn {
+            background-color: #DC2626 !important;
+            color: #FFFFFF !important;
+        }
+        html.merah-putih #logout-btn:hover {
+            background-color: #B91C1C !important;
+        }
+
+        /* Pengecualian untuk logo default agar terlihat */
+        html.merah-putih #default-logo-text {
+            color: #4F46E5 !important; /* Indigo-600 */
+        }
+
+        /* Pengecualian untuk teks pada status badge agar tidak tertimpa */
+        html.merah-putih .text-green-800 { color: #065f46 !important; }
+        html.merah-putih .text-yellow-800 { color: #854d0e !important; }
+        html.merah-putih .text-blue-800 { color: #1e40af !important; }
+        html.merah-putih .text-gray-800 { color: #1f2937 !important; }
+        html.merah-putih .text-red-800 { color: #991b1b !important; }
+
+        /* --- Login Panel Style Overrides --- */
+        /* Paksa panel login untuk selalu berpenampilan terang, terlepas dari tema yang aktif */
+        #login-panel {
+            background-color: #FFFFFF !important;
+        }
+        #login-panel h1, 
+        #login-panel label {
+            color: #111827 !important;
+        }
+        #login-panel p {
+            color: #6b7280 !important;
+        }
+        #login-panel input {
+            background-color: #FFFFFF !important;
+            border-color: #D1D5DB !important;
+            color: #111827 !important;
+        }
+        #login-panel input::placeholder {
+            color: #9ca3af !important;
+        }
+
+        /* --- Login Page Static Background --- */
+        /* When login page is active, force the body background to light gray */
+        html.login-active.dark body,
+        html.login-active.merah-putih body,
+        html.login-active body {
+            background-color: #f3f4f6 !important; /* bg-gray-100 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Login Section -->
+    <div id="login-section" class="flex items-center justify-center min-h-screen">
+        <div id="login-panel" class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
+            <div class="text-center">
+                <div id="login-logo-container" class="flex justify-center items-center h-20 mb-4">
+                     <i id="default-login-icon" class="fas fa-school fa-3x text-indigo-600"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900">PEMINJAMAN BARANG SMANIDA</h1>
+                <p class="text-sm text-gray-500">Silakan login untuk melanjutkan</p>
+            </div>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label for="username" class="text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="username" name="username" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+                </div>
+                <div class="relative">
+                    <label for="password" class="text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+                    <span id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer" style="top: 20px;">
+                        <i class="fas fa-eye text-gray-400"></i>
+                    </span>
+                </div>
+                <div id="login-error" class="text-red-500 text-sm text-center hidden">Username atau password salah.</div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Login Admin
+                </button>
+            </form>
+            <div class="relative flex py-2 items-center">
+                <div class="flex-grow border-t border-gray-300"></div>
+                <span class="flex-shrink mx-4 text-gray-400 text-sm">Atau</span>
+                <div class="flex-grow border-t border-gray-300"></div>
+            </div>
+            <button id="student-login-btn" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                Masuk sebagai Siswa
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <div class="flex h-screen bg-gray-100 dark:bg-gray-900">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-white dark:bg-gray-800 shadow-md flex-shrink-0">
+                <div id="logo-container" class="p-4 h-[75px] flex items-center justify-center text-center border-b dark:border-gray-700">
+                    <h2 id="default-logo-text" class="text-lg font-bold text-indigo-600 dark:text-indigo-400"><i class="fas fa-school mr-2"></i>PEMINJAMAN BARANG SMANIDA</h2>
+                </div>
+                <nav id="sidebar-nav" class="mt-5"></nav>
+            </aside>
+
+            <!-- Main content -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <header class="flex justify-between items-center p-4 bg-white dark:bg-gray-800 shadow-md border-b dark:border-gray-700">
+                    <h1 id="page-title" class="text-2xl font-semibold text-gray-800 dark:text-gray-200">Dashboard</h1>
+                    <div class="flex items-center space-x-4">
+                        <button id="merah-putih-toggle" class="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 focus:outline-none" title="Tema Merah Putih">
+                            <i class="fas fa-flag"></i>
+                        </button>
+                        <button id="theme-toggle" class="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 focus:outline-none">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div class="relative">
+                            <span id="user-info" class="font-medium"></span>
+                        </div>
+                        <button id="logout-btn" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                            Logout
+                        </button>
+                    </div>
+                </header>
+                <main id="main-content" class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-200 dark:bg-gray-900 p-6">
+                    <!-- Content will be injected here -->
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-lg font-medium">Modal Title</h3>
+                <button id="modal-close" class="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Modal content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- THEME ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const merahPutihToggle = document.getElementById('merah-putih-toggle');
+            const html = document.documentElement;
+
+            // Set initial theme from localStorage or system preference
+            if (localStorage.theme === 'merah-putih') {
+                html.classList.add('merah-putih');
+                html.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                html.classList.remove('dark');
+                html.classList.remove('merah-putih');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                // Deactivate merah-putih theme first if active
+                html.classList.remove('merah-putih');
+                
+                html.classList.toggle('dark');
+                if (html.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    localStorage.theme = 'light';
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+            
+            merahPutihToggle.addEventListener('click', () => {
+                if (html.classList.contains('merah-putih')) {
+                    // Turn off and revert to light theme
+                    html.classList.remove('merah-putih');
+                    localStorage.theme = 'light';
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    // Turn on
+                    html.classList.remove('dark'); // Ensure dark mode is off
+                    html.classList.add('merah-putih');
+                    localStorage.theme = 'merah-putih';
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+
+            // --- DATABASE (MOCK) ---
+            let users = {
+                'admin': { password: '123', role: 'admin', name: 'Admin Sekolah', kelas: 'Staff' },
+                'siswa1': { password: '123', role: 'student', name: 'Budi Santoso', kelas: '12 IPA 1' },
+                'siswa2': { password: '123', role: 'student', name: 'Ani Yudhoyono', kelas: '11 IPS 2' }
+            };
+
+            let items = [
+                { id: 1, name: 'Proyektor Epson EB-X450', category: 'Elektronik', status: 'Tersedia' },
+                { id: 2, name: 'Laptop Dell Latitude 3420', category: 'Elektronik', status: 'Tersedia' },
+                { id: 3, name: 'Speaker Aktif Polytron', category: 'Audio', status: 'Dipinjam' },
+                { id: 4, name: 'Kabel HDMI 5m', category: 'Aksesoris', status: 'Tersedia' },
+                { id: 5, name: 'Bola Basket', category: 'Olahraga', status: 'Tersedia' },
+                { id: 6, name: 'Gitar Akustik Yamaha', category: 'Seni', status: 'Dipinjam' },
+            ];
+
+            let loans = [
+                { id: 1, itemId: 3, username: 'siswa2', loanDate: '2025-08-25', dueDate: '2025-08-28', returnDate: null, status: 'Dipinjam' },
+                { id: 2, itemId: 6, username: 'siswa1', loanDate: '2025-08-26', dueDate: '2025-08-29', returnDate: null, status: 'Dipinjam' },
+                { id: 3, itemId: 1, username: 'siswa1', loanDate: '2025-08-27', dueDate: '2025-08-30', returnDate: null, status: 'Menunggu Persetujuan' },
+            ];
+            
+            let currentUser = null;
+
+            // --- UI ELEMENTS ---
+            const loginSection = document.getElementById('login-section');
+            const appSection = document.getElementById('app');
+            const loginForm = document.getElementById('login-form');
+            const loginError = document.getElementById('login-error');
+            const logoutBtn = document.getElementById('logout-btn');
+            const userInfo = document.getElementById('user-info');
+            const sidebarNav = document.getElementById('sidebar-nav');
+            const mainContent = document.getElementById('main-content');
+            const pageTitle = document.getElementById('page-title');
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalClose = document.getElementById('modal-close');
+            const togglePassword = document.getElementById('togglePassword');
+            const studentLoginBtn = document.getElementById('student-login-btn');
+
+            // --- FUNCTIONS ---
+
+            const updateLoginActiveState = () => {
+                if (loginSection.classList.contains('hidden')) {
+                    html.classList.remove('login-active');
+                } else {
+                    html.classList.add('login-active');
+                }
+            };
+
+            // Load logo (now fixed)
+            const loadLogo = () => {
+                const sidebarContainer = document.getElementById('logo-container');
+                const loginContainer = document.getElementById('login-logo-container');
+                const defaultSidebarText = document.getElementById('default-logo-text');
+                const defaultLoginIcon = document.getElementById('default-login-icon');
+                const logoSrc = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtw5vJEaENJe7X23Dv7-SIxlQcSrxM5j0rXXgonGvEaUPyrYINWfhjGDq8tEbKXk7YRs4&usqp=CAU';
+
+                // Hide default text/icon
+                if (defaultSidebarText) defaultSidebarText.classList.add('hidden');
+                if (defaultLoginIcon) defaultLoginIcon.classList.add('hidden');
+
+                // --- Sidebar Logo ---
+                let sidebarImg = sidebarContainer.querySelector('img');
+                if (!sidebarImg) {
+                    sidebarImg = document.createElement('img');
+                    sidebarImg.alt = 'Logo Aplikasi';
+                    sidebarImg.className = 'max-h-12 mx-auto';
+                    sidebarContainer.prepend(sidebarImg);
+                }
+                sidebarImg.src = logoSrc;
+
+                // --- Login Logo ---
+                let loginImg = loginContainer.querySelector('img');
+                if (!loginImg) {
+                    loginImg = document.createElement('img');
+                    loginImg.alt = 'Logo Aplikasi';
+                    loginImg.className = 'max-h-16 mx-auto';
+                    loginContainer.prepend(loginImg);
+                }
+                loginImg.src = logoSrc;
+            };
+            
+            // Login function
+            const handleLogin = (e) => {
+                e.preventDefault();
+                const username = loginForm.username.value;
+                const password = loginForm.password.value;
+                const user = users[username];
+
+                // Check if user exists, has the admin role, and the password matches
+                if (user && user.role === 'admin' && user.password === password) {
+                    currentUser = { username, ...user };
+                    loginSection.classList.add('hidden');
+                    appSection.classList.remove('hidden');
+                    loginError.classList.add('hidden');
+                    loginForm.reset();
+                    setupDashboard();
+                    updateLoginActiveState();
+                } else {
+                    loginError.textContent = 'Username atau password admin salah.';
+                    loginError.classList.remove('hidden');
+                }
+            };
+            
+            // Guest Student Login
+            const handleStudentLogin = () => {
+                openModal('Masuk sebagai Siswa', `
+                    <form id="student-guest-form" class="space-y-4">
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Silakan masukkan nama dan kelas Anda untuk melanjutkan.</p>
+                        <div>
+                            <label for="guestName" class="block text-sm font-medium">Nama Lengkap</label>
+                            <input type="text" id="guestName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="guestClass" class="block text-sm font-medium">Kelas</label>
+                            <input type="text" id="guestClass" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700">Lanjutkan</button>
+                    </form>
+                `);
+
+                document.getElementById('student-guest-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const guestName = document.getElementById('guestName').value;
+                    const guestClass = document.getElementById('guestClass').value;
+                    const guestUsername = `siswa_${Date.now()}`; // Create a unique guest username
+
+                    // Buat objek pengguna baru
+                    const newGuestUser = {
+                        role: 'student',
+                        name: guestName,
+                        kelas: guestClass,
+                        password: '' // Tidak perlu password untuk tamu
+                    };
+
+                    // Simpan pengguna tamu baru ke dalam objek users utama
+                    // Ini adalah perbaikan kuncinya
+                    users[guestUsername] = newGuestUser;
+
+                    // Atur pengguna saat ini untuk sesi ini
+                    currentUser = {
+                        username: guestUsername,
+                        ...newGuestUser
+                    };
+
+                    closeModal();
+                    loginSection.classList.add('hidden');
+                    appSection.classList.remove('hidden');
+                    setupDashboard();
+                    updateLoginActiveState();
+                });
+            };
+
+            // Logout function
+            const handleLogout = () => {
+                currentUser = null;
+                appSection.classList.add('hidden');
+                loginSection.classList.remove('hidden');
+                updateLoginActiveState();
+            };
+
+            // Setup dashboard based on user role
+            const setupDashboard = () => {
+                if (currentUser.role === 'admin') {
+                    userInfo.textContent = `${currentUser.name} (${currentUser.role})`;
+                    setupAdminNav();
+                    renderAdminDashboard();
+                } else {
+                    userInfo.textContent = `(Siswa)`;
+                    setupStudentNav();
+                    renderStudentItems();
+                }
+            };
+            
+            // --- NAVIGATION ---
+            const setupAdminNav = () => {
+                sidebarNav.innerHTML = `
+                    <a href="#" data-page="dashboard" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-tachometer-alt w-6"></i><span class="ml-3">Dashboard</span>
+                    </a>
+                    <a href="#" data-page="items" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-box w-6"></i><span class="ml-3">Daftar Barang</span>
+                    </a>
+                    <a href="#" data-page="loans" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-clipboard-list w-6"></i><span class="ml-3">Daftar Pinjaman</span>
+                    </a>
+                    <a href="#" data-page="requests" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-bell w-6"></i><span class="ml-3">Izin Pinjaman</span>
+                    </a>
+                    <a href="#" data-page="settings" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-cog w-6"></i><span class="ml-3">Pengaturan</span>
+                    </a>
+                `;
+                addNavListeners();
+            };
+
+            const setupStudentNav = () => {
+                sidebarNav.innerHTML = `
+                    <a href="#" data-page="student-items" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-box-open w-6"></i><span class="ml-3">Pinjam Barang</span>
+                    </a>
+                    <a href="#" data-page="my-loans" class="nav-link flex items-center p-4 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg m-2">
+                        <i class="fas fa-history w-6"></i><span class="ml-3">Riwayat Peminjaman</span>
+                    </a>
+                `;
+                addNavListeners();
+            };
+
+            const addNavListeners = () => {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = e.currentTarget.dataset.page;
+                        switch (page) {
+                            case 'dashboard': renderAdminDashboard(); break;
+                            case 'items': renderAdminItems(); break;
+                            case 'loans': renderAdminLoans(); break;
+                            case 'requests': renderAdminRequests(); break;
+                            case 'settings': renderAdminSettings(); break;
+                            case 'student-items': renderStudentItems(); break;
+                            case 'my-loans': renderStudentLoans(); break;
+                        }
+                    });
+                });
+            };
+            
+            // --- RENDER FUNCTIONS ---
+            const formatDate = (dateString) => dateString ? new Date(dateString).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) : '-';
+            const getItemName = (itemId) => items.find(i => i.id === itemId)?.name || 'Tidak Ditemukan';
+            const getUser = (username) => users[username] || { name: 'N/A', kelas: 'N/A' };
+
+            // Admin Views
+            const renderAdminDashboard = () => {
+                pageTitle.textContent = 'Dashboard Admin';
+                const totalItems = items.length;
+                const onLoan = items.filter(i => i.status === 'Dipinjam').length;
+                const available = totalItems - onLoan;
+                const pendingRequests = loans.filter(l => l.status === 'Menunggu Persetujuan').length;
+
+                mainContent.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-blue-100 dark:bg-blue-800 text-blue-500 dark:text-blue-300">
+                                    <i class="fas fa-boxes fa-2x"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Barang</p>
+                                    <p class="text-2xl font-bold">${totalItems}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-green-100 dark:bg-green-800 text-green-500 dark:text-green-300">
+                                    <i class="fas fa-check-circle fa-2x"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Barang Tersedia</p>
+                                    <p class="text-2xl font-bold">${available}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-yellow-100 dark:bg-yellow-800 text-yellow-500 dark:text-yellow-300">
+                                    <i class="fas fa-hourglass-half fa-2x"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Barang Dipinjam</p>
+                                    <p class="text-2xl font-bold">${onLoan}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-red-100 dark:bg-red-800 text-red-500 dark:text-red-300">
+                                    <i class="fas fa-bell fa-2x"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Izin Baru</p>
+                                    <p class="text-2xl font-bold">${pendingRequests}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Peminjaman Terbaru</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Peminjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal Pinjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    ${loans.slice(-5).reverse().map(loan => `
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getItemName(loan.itemId)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getUser(loan.username).name}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.loanDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${renderStatusBadge(loan.status)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderAdminItems = () => {
+                pageTitle.textContent = 'Manajemen Daftar Barang';
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold">Semua Barang</h3>
+                            <button id="add-item-btn" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Tambah Barang</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Barang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kategori</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    ${items.map(item => `
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">${item.id}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap font-medium">${item.name}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${item.category}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${renderStatusBadge(item.status)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('add-item-btn').addEventListener('click', showAddItemModal);
+            };
+
+            const renderAdminLoans = () => {
+                pageTitle.textContent = 'Daftar Peminjaman Barang';
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Semua Peminjaman</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Peminjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tgl Pinjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batas Waktu</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    ${loans.map(loan => `
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getItemName(loan.itemId)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getUser(loan.username).name}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getUser(loan.username).kelas}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.loanDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.dueDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${renderStatusBadge(loan.status)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                ${loan.status === 'Dipinjam' ? `<button class="mark-returned-btn text-sm text-green-600 hover:text-green-900" data-id="${loan.id}">Tandai Kembali</button>` : ''}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                document.querySelectorAll('.mark-returned-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const loanId = parseInt(e.target.dataset.id);
+                        markAsReturned(loanId);
+                    });
+                });
+            };
+
+            const renderAdminRequests = () => {
+                pageTitle.textContent = 'Izin Peminjaman Barang';
+                const pendingLoans = loans.filter(l => l.status === 'Menunggu Persetujuan');
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Permintaan Izin Baru</h3>
+                        ${pendingLoans.length === 0 ? '<p>Tidak ada permintaan izin baru.</p>' : `
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Peminjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tgl Pinjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    ${pendingLoans.map(loan => `
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getItemName(loan.itemId)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getUser(loan.username).name}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getUser(loan.username).kelas}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.loanDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                                <button class="approve-btn text-green-600 hover:text-green-900" data-id="${loan.id}">Setujui</button>
+                                                <button class="reject-btn text-red-600 hover:text-red-900" data-id="${loan.id}">Tolak</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>`}
+                    </div>
+                `;
+                document.querySelectorAll('.approve-btn').forEach(btn => btn.addEventListener('click', (e) => approveLoan(parseInt(e.target.dataset.id))));
+                document.querySelectorAll('.reject-btn').forEach(btn => btn.addEventListener('click', (e) => rejectLoan(parseInt(e.target.dataset.id))));
+            };
+
+            const renderAdminSettings = () => {
+                pageTitle.textContent = 'Pengaturan Aplikasi';
+                const adminUsers = Object.entries(users).filter(([, user]) => user.role === 'admin');
+
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md max-w-lg mx-auto">
+                        <h3 class="text-lg font-semibold mb-4">Manajemen Akun Admin</h3>
+                        <div class="space-y-4">
+                            <ul class="space-y-3" id="admin-list">
+                                ${adminUsers.map(([username, user]) => `
+                                    <li class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
+                                        <div>
+                                            <p class="font-medium">${user.name}</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400">@${username}</p>
+                                        </div>
+                                        <button class="delete-admin-btn text-red-500 hover:text-red-700 disabled:text-gray-400 dark:disabled:text-gray-500" data-username="${username}" ${username === 'admin' || adminUsers.length <= 1 ? 'disabled title="Admin utama atau admin terakhir tidak bisa dihapus."' : ''}>
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <div class="pt-4 mt-4 border-t dark:border-gray-600">
+                                <div class="flex justify-between items-center">
+                                    <p class="text-sm font-medium">Total Akun: ${adminUsers.length} / 2</p>
+                                    <button id="add-admin-btn" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed" ${adminUsers.length >= 2 ? 'disabled' : ''}>
+                                        Tambah Admin
+                                    </button>
+                                </div>
+                                 ${adminUsers.length >= 2 ? `<p class="text-xs text-yellow-500 mt-2">Anda telah mencapai batas maksimal akun admin.</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // --- ADMIN MANAGEMENT LOGIC ---
+                if (adminUsers.length < 2) {
+                    document.getElementById('add-admin-btn').addEventListener('click', showAddAdminModal);
+                }
+
+                document.querySelectorAll('.delete-admin-btn').forEach(btn => {
+                    if (!btn.disabled) {
+                        btn.addEventListener('click', (e) => {
+                            const username = e.currentTarget.dataset.username;
+                            showDeleteAdminConfirmModal(username);
+                        });
+                    }
+                });
+            };
+            
+            // Student Views
+            const renderStudentItems = () => {
+                pageTitle.textContent = `Selamat Datang, ${currentUser.name}`;
+                const availableItems = items.filter(i => i.status === 'Tersedia');
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Barang yang Tersedia</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${availableItems.map(item => `
+                                <div class="border dark:border-gray-700 rounded-lg p-4 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-bold">${item.name}</h4>
+                                        <p class="text-sm text-gray-500">${item.category}</p>
+                                    </div>
+                                    <button class="borrow-btn mt-4 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700" data-id="${item.id}">Pinjam</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                document.querySelectorAll('.borrow-btn').forEach(btn => btn.addEventListener('click', (e) => showBorrowModal(parseInt(e.target.dataset.id))));
+            };
+
+            const renderStudentLoans = () => {
+                pageTitle.textContent = 'Riwayat Peminjaman Saya';
+                const myLoans = loans.filter(l => l.username === currentUser.username);
+                mainContent.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Riwayat Peminjaman</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tgl Pinjam</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batas Waktu</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tgl Kembali</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    ${myLoans.map(loan => `
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">${getItemName(loan.itemId)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.loanDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.dueDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${formatDate(loan.returnDate)}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">${renderStatusBadge(loan.status)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderStatusBadge = (status) => {
+                let colorClass = '';
+                switch (status) {
+                    case 'Tersedia': colorClass = 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300'; break;
+                    case 'Dipinjam': colorClass = 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300'; break;
+                    case 'Menunggu Persetujuan': colorClass = 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300'; break;
+                    case 'Dikembalikan': colorClass = 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'; break;
+                    case 'Ditolak': colorClass = 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'; break;
+                }
+                return `<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${colorClass}">${status}</span>`;
+            };
+
+            // --- MODAL FUNCTIONS ---
+            const openModal = (title, content) => {
+                modalTitle.textContent = title;
+                modalBody.innerHTML = content;
+                modal.classList.remove('hidden');
+            };
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+            };
+
+            const setupPasswordToggle = (toggleId, inputId) => {
+                const toggleElement = document.getElementById(toggleId);
+                const inputElement = document.getElementById(inputId);
+                if (toggleElement && inputElement) {
+                    toggleElement.addEventListener('click', () => {
+                        const icon = toggleElement.querySelector('i');
+                        const type = inputElement.getAttribute('type') === 'password' ? 'text' : 'password';
+                        inputElement.setAttribute('type', type);
+                        icon.classList.toggle('fa-eye');
+                        icon.classList.toggle('fa-eye-slash');
+                    });
+                }
+            };
+            
+            const showAddItemModal = () => {
+                openModal('Tambah Barang Baru', `
+                    <form id="add-item-form" class="space-y-4">
+                        <div>
+                            <label for="itemName" class="block text-sm font-medium">Nama Barang</label>
+                            <input type="text" id="itemName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="itemCategory" class="block text-sm font-medium">Kategori</label>
+                            <input type="text" id="itemCategory" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Simpan</button>
+                    </form>
+                `);
+                document.getElementById('add-item-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('itemName').value;
+                    const category = document.getElementById('itemCategory').value;
+                    const newItem = {
+                        id: items.length + 1,
+                        name,
+                        category,
+                        status: 'Tersedia'
+                    };
+                    items.push(newItem);
+                    closeModal();
+                    renderAdminItems();
+                });
+            };
+            
+            const showAddAdminModal = () => {
+                openModal('Tambah Admin Baru', `
+                    <form id="add-admin-form" class="space-y-4">
+                        <div>
+                            <label for="adminName" class="block text-sm font-medium">Nama Lengkap</label>
+                            <input type="text" id="adminName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="adminUsername" class="block text-sm font-medium">Username</label>
+                            <input type="text" id="adminUsername" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div class="relative">
+                            <label for="adminPassword" class="block text-sm font-medium">Password</label>
+                            <input type="password" id="adminPassword" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                            <span id="toggleAdminPassword" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer" style="top: 25px;">
+                                <i class="fas fa-eye text-gray-400"></i>
+                            </span>
+                        </div>
+                        <div id="add-admin-error" class="text-red-500 text-sm hidden"></div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Simpan Admin</button>
+                    </form>
+                `);
+
+                setupPasswordToggle('toggleAdminPassword', 'adminPassword');
+
+                document.getElementById('add-admin-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('adminName').value;
+                    const username = document.getElementById('adminUsername').value;
+                    const password = document.getElementById('adminPassword').value;
+                    const errorDiv = document.getElementById('add-admin-error');
+
+                    if (users[username]) {
+                        errorDiv.textContent = 'Username sudah digunakan.';
+                        errorDiv.classList.remove('hidden');
+                        return;
+                    }
+
+                    if (username.trim() === '' || password.trim() === '' || name.trim() === '') {
+                         errorDiv.textContent = 'Semua field harus diisi.';
+                         errorDiv.classList.remove('hidden');
+                         return;
+                    }
+
+                    const adminCount = Object.values(users).filter(u => u.role === 'admin').length;
+                    if (adminCount >= 2) {
+                        errorDiv.textContent = 'Batas maksimal admin telah tercapai.';
+                        errorDiv.classList.remove('hidden');
+                        return;
+                    }
+
+                    users[username] = {
+                        password: password,
+                        role: 'admin',
+                        name: name,
+                        kelas: 'Staff'
+                    };
+
+                    closeModal();
+                    renderAdminSettings();
+                    openModal('Sukses', '<p>Akun admin baru berhasil ditambahkan.</p>');
+                });
+            };
+
+            const showDeleteAdminConfirmModal = (username) => {
+                openModal('Konfirmasi Hapus', `
+                    <p>Apakah Anda yakin ingin menghapus akun admin <strong>@${username}</strong>?</p>
+                    <div class="flex justify-end space-x-4 mt-6">
+                        <button id="cancel-delete-btn" class="px-4 py-2 bg-gray-200 dark:bg-gray-600 rounded-md">Batal</button>
+                        <button id="confirm-delete-btn" class="px-4 py-2 bg-red-600 text-white rounded-md">Hapus</button>
+                    </div>
+                `);
+
+                document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+                    delete users[username];
+                    closeModal();
+                    renderAdminSettings();
+                    openModal('Sukses', `<p>Akun admin @${username} berhasil dihapus.</p>`);
+                });
+
+                document.getElementById('cancel-delete-btn').addEventListener('click', closeModal);
+            };
+
+            const showBorrowModal = (itemId) => {
+                const item = items.find(i => i.id === itemId);
+                const today = new Date().toISOString().split('T')[0];
+                openModal(`Pinjam: ${item.name}`, `
+                    <form id="borrow-form" class="space-y-4">
+                        <p>Anda akan meminjam barang ini. Batas waktu peminjaman adalah 3 hari.</p>
+                        <input type="hidden" id="borrowItemId" value="${itemId}">
+                        <div>
+                            <label for="loanDate" class="block text-sm font-medium">Tanggal Pinjam</label>
+                            <input type="date" id="loanDate" value="${today}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Ajukan Peminjaman</button>
+                    </form>
+                `);
+                document.getElementById('borrow-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const itemId = parseInt(document.getElementById('borrowItemId').value);
+                    const loanDate = document.getElementById('loanDate').value;
+                    const dueDate = new Date(loanDate);
+                    dueDate.setDate(dueDate.getDate() + 3); // Batas waktu 3 hari
+
+                    const newLoan = {
+                        id: loans.length + 1,
+                        itemId,
+                        username: currentUser.username,
+                        loanDate,
+                        dueDate: dueDate.toISOString().split('T')[0],
+                        returnDate: null,
+                        status: 'Menunggu Persetujuan'
+                    };
+                    loans.push(newLoan);
+                    closeModal();
+                    renderStudentLoans();
+                });
+            };
+
+            // --- LOGIC FUNCTIONS ---
+            const approveLoan = (loanId) => {
+                const loan = loans.find(l => l.id === loanId);
+                if (loan) {
+                    loan.status = 'Dipinjam';
+                    const item = items.find(i => i.id === loan.itemId);
+                    if (item) {
+                        item.status = 'Dipinjam';
+                    }
+                    renderAdminRequests();
+                }
+            };
+
+            const rejectLoan = (loanId) => {
+                const loan = loans.find(l => l.id === loanId);
+                if (loan) {
+                    loan.status = 'Ditolak';
+                    renderAdminRequests();
+                }
+            };
+            
+            const markAsReturned = (loanId) => {
+                const loan = loans.find(l => l.id === loanId);
+                if (loan) {
+                    loan.status = 'Dikembalikan';
+                    loan.returnDate = new Date().toISOString().split('T')[0];
+                    const item = items.find(i => i.id === loan.itemId);
+                    if (item) {
+                        item.status = 'Tersedia';
+                    }
+                    renderAdminLoans();
+                }
+            };
+
+            // --- EVENT LISTENERS ---
+            loginForm.addEventListener('submit', handleLogin);
+            studentLoginBtn.addEventListener('click', handleStudentLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            modalClose.addEventListener('click', closeModal);
+
+            setupPasswordToggle('togglePassword', 'password');
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Initial Load
+            loadLogo();
+            updateLoginActiveState();
+        });
+    </script>
+</body>
+</html>
+
